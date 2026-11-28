@@ -13,11 +13,17 @@ Local reverse proxy for OpenCode (and other OpenAI/Anthropic SSE clients) that d
 - **OpenAI & Anthropic SSE support**: handles `reasoning_content` / `reasoning` deltas (OpenAI-compatible) and `thinking_delta` blocks (Anthropic Messages, with content-block index rewriting on retry).
 - **Zero external dependencies**: pure Python stdlib (`http.server`, `urllib.request`).
 
-## Usage
+## Installation
+
+Requires Python 3.10+ (no external dependencies).
 
 ```bash
+git clone https://github.com/Ilow-Space/opencode-thinking-guard.git
+cd opencode-thinking-guard
 python thinking_guard_proxy.py
 ```
+
+## Usage
 
 By default, listens on `http://127.0.0.1:18790` with prefix routing:
 
@@ -27,7 +33,13 @@ By default, listens on `http://127.0.0.1:18790` with prefix routing:
 | `/anthropic/` | `https://api.anthropic.com` | `anthropic` |
 | `/cjk/` | `http://127.0.0.1:18789` | `openai` |
 
-Point your OpenCode provider `baseURL` to `http://127.0.0.1:18790/openai/v1` (or `/anthropic/v1`).
+Point your OpenCode provider `baseURL` in `~/.config/opencode/opencode.json` to the proxy:
+
+```json
+"settings": {
+  "baseURL": "http://127.0.0.1:18790/openai/v1"
+}
+```
 
 ### Environment Variables
 
